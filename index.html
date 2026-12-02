@@ -537,6 +537,7 @@
   var PROMPT_SCHED = "Chaque matin à 9h, résume-moi mes mails et trie-les en 3 catégories : ce à quoi je dois répondre en urgence, ce que je dois relancer, et ce que tu proposerais de supprimer (je n'ai plus qu'à valider).";
   var PROMPT_FILE = "Résume-moi ce document en 5 points clés et donne-moi les 3 actions à retenir.";
   var PROMPT_PREMONTAGE = "Dans le dossier que je t'ai partagé, il y a les rushes de ma prochaine vidéo. Fais-moi un prémontage : coupe les euh, les blancs et les prises ratées, et garde seulement les meilleurs moments. La vidéo doit faire [X] secondes maximum. Enregistre-la dans le même dossier, sans toucher à mes vidéos d'origine.";
+  var PROMPT_STUDIO = "Dans mon projet HyperFrames, prends ma vidéo [nom du fichier]. Coupe les silences et les hésitations, ajoute un titre animé au début avec le texte « [ton titre] » à mes couleurs, et des sous-titres. Montre-moi l'aperçu, puis on ajuste ensemble avant d'exporter.";
   var PROMPT_EDITO = "Dans mon Notion « Ton calendrier édito », prends les meilleures idées de ma base « Idées de posts » et transforme-les en 2 à 3 posts pour la semaine prochaine dans « Calendrier des posts », aux meilleurs jours et heures pour mon audience. Pour chacun : écris la légende avec mon ton de voix (lis d'abord mon projet), crée le visuel dans Canva à partir de mon template [colle le lien de ton template Canva] et mets-le dans « Visuel », remplis la date, puis passe le post en « 👀 À relire » et l'idée en « 🗓️ Planifiée ». Ne publie rien.";
   var PROMPT_DELEGUE = "Recherche pour moi les meilleures options de [ce que tu cherches] pour mon [business]. Critères : [budget, style, contraintes]. Compare 5 options dans un tableau avec prix, avantages/inconvénients et un lien pour voir ou acheter.";
   var PROMPT_AUTO_PREPA = "Crée une tâche programmée chaque lundi à 8h : dans mon Notion « Ton calendrier édito », prends les meilleures idées de ma base « Idées de posts » et transforme-les en 2 à 3 posts pour la semaine prochaine dans « Calendrier des posts », aux meilleurs jours et heures pour mon audience. Pour chacun : écris la légende avec mon ton de voix (lis d'abord mon projet), crée le visuel dans Canva à partir de mon template [colle le lien de ton template Canva] et mets-le dans « Visuel », remplis la date, puis passe le post en « 👀 À relire » et l'idée en « 🗓️ Planifiée ». Ne publie rien. Termine par un récap de la semaine.";
@@ -768,6 +769,14 @@
       '<div class="m-card"><span class="lbl">Prompt à copier</span>' + PROMPT_PREMONTAGE + '</div>' +
       '<div class="m-actions"><button class="btn primary" data-copy="' + esc(PROMPT_PREMONTAGE) + '">Copier le prompt</button></div>' },
 
+    { id: "studio", icon: "🎞️", title: "Ton studio de montage", body:
+      '<p class="m-lead">Un <b>vrai studio de montage</b>, piloté par Claude. Tu diriges (en mots, ou en <b>dessinant sur l\'aperçu</b>), Claude monte : coupes, titres, sous-titres, musique. Le niveau le plus avancé, mais le plus bluffant.</p>' +
+      '<div class="m-card"><span class="lbl">⚠️ Prérequis (c\'est le niveau le plus technique)</span><ul><li><b>Claude Code</b> installé (comme pour ton équipe Instagram).</li><li><b>Node.js 22+</b> et <b>FFmpeg</b> sur ton ordi (Claude peut t\'aider à les installer).</li></ul>Prends ton temps, ou fais-toi accompagner la première fois.</div>' +
+      '<div class="m-card"><span class="lbl">▶️ Monte ta vidéo (dans Claude Code)</span><ol class="m-steps" style="margin-top:.5rem;"><li>Installe HyperFrames :<br><code>npx skills add heygen-com/hyperframes</code><div class="m-actions" style="margin-top:.35rem;"><button class="btn ghost" data-copy="npx skills add heygen-com/hyperframes">Copier</button></div>puis redémarre Claude Code.</li><li>Crée ton projet et mets tes rushes dedans :<br><code>npx hyperframes init ma-video</code><div class="m-actions" style="margin-top:.35rem;"><button class="btn ghost" data-copy="npx hyperframes init ma-video">Copier</button></div></li><li>Ouvre le studio (aperçu en direct) :<br><code>npx hyperframes preview</code><div class="m-actions" style="margin-top:.35rem;"><button class="btn ghost" data-copy="npx hyperframes preview">Copier</button></div></li><li><b>Dirige le montage</b> : demande à Claude ce que tu veux, ou <b>dessine sur l\'aperçu</b> pour pointer. Claude applique en direct.</li><li>Quand c\'est bon, demande à Claude d\'<b>exporter</b> ta vidéo finale.</li></ol></div>' +
+      '<div class="m-card"><span class="lbl">Exemple de consigne à donner</span>' + PROMPT_STUDIO + '<div class="m-actions" style="margin-top:.6rem;"><button class="btn primary" data-copy="' + esc(PROMPT_STUDIO) + '">Copier la consigne</button></div></div>' +
+      '<div class="m-card"><span class="lbl">💡 Et le prémontage alors ?</span>Le niveau <b>Prémontage</b> te donne un dégrossi rapide (couper les blancs). Ici tu vas plus loin : <b>titres, sous-titres, musique, coupes précises</b>, dans un vrai studio.</div>' +
+      '<div class="m-actions"><a class="btn ghost" href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">Découvrir HyperFrames ↗</a></div>' },
+
     { id: "ex1", icon: "🖼️", title: "Créer un carrousel (Canva)", body:
       '<p class="m-lead">Génère un vrai carrousel depuis <b>ton template Canva</b> — la mise en page est prête. Copie le prompt, puis <b>écris toi-même le texte de chaque slide</b>.</p>' +
       '<div class="m-card"><span class="lbl">Prompt à copier — complète les slides</span>« Connecte-toi à <b>Canva</b>, duplique le template (slide 1 = accroche, slide 2 = contenu) et génère le carrousel :<br>Slide 1 :<br>Slide 2 :<br>Slide 3 :<br>… <i>(tu écris ton texte)</i> »</div>' +
@@ -836,6 +845,7 @@
     "usage",      // 16 · Vérifie ce qu'il te reste
     "modeles",    // 17 · Quel modèle choisir ?
     "premontage", // 17 · Ton prémontage vidéo
+    "studio",     // 18 · Ton studio de montage (HyperFrames)
     "ex1",        // 18 · Créer un carrousel (Canva)
     "instateam",  // 19 · Installer ton équipe Instagram
     "news",       // 20 · Crée ta newsletter
@@ -894,7 +904,7 @@
     landscape: 4, start: 2, eco: 5, data: 4, firstprompt: 5, memory: 8,
     assistant: 12, design: 15, pitch: 12, cowork: 12, delegue: 6, code: 15,
     scheduled: 6, connectors: 6, edito: 15, news: 10, automatiser: 15,
-    usage: 3, modeles: 5, premontage: 10, ex1: 12, ex2: 8, ex3: 12, strat: 20, instateam: 10, website: 12, quiz: 10
+    usage: 3, modeles: 5, premontage: 10, studio: 20, ex1: 12, ex2: 8, ex3: 12, strat: 20, instateam: 10, website: 12, quiz: 10
   };
 
   var RANKS = [
@@ -907,7 +917,7 @@
   var TOTAL = MISSIONS.length;
   // ⬇️ Plafond de progression. Les niveaux au-delà sont verrouillés (« au prochain cours »).
   //    Séance 1 = 15. Pour la séance 2, mets 23 (ou TOTAL) pour tout ouvrir.
-  var MAX_LEVEL = 27;
+  var MAX_LEVEL = 28;
   var KEY = "izivizi_parcours_v1";
 
   var state = { done: {}, name: "" };
@@ -1221,7 +1231,7 @@
     start: "Ouvrir Claude", firstprompt: "1er prompt", memory: "Mémoire GPT", design: "Design",
     pitch: "Pitch", assistant: "Assistant", cowork: "Chrome", delegue: "Déléguer", code: "Claude Code", scheduled: "Tâches auto",
     connectors: "Connect.", edito: "Édito", news: "News", automatiser: "Auto",
-    usage: "Usage", modeles: "Modèles", premontage: "Prémontage", ex1: "Carrousel", ex2: "Orga", ex3: "Prospect.", strat: "Stratégie", instateam: "Équipe Insta", website: "Page vente", quiz: "Quiz final"
+    usage: "Usage", modeles: "Modèles", premontage: "Prémontage", studio: "Studio", ex1: "Carrousel", ex2: "Orga", ex3: "Prospect.", strat: "Stratégie", instateam: "Équipe Insta", website: "Page vente", quiz: "Quiz final"
   };
   function celebrate() {
     var bd = document.getElementById("finalBadges");
