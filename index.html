@@ -267,6 +267,17 @@
   .sheet-ic { width: 3.4rem; height: 3.4rem; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 1.9rem; background: rgba(231, 177, 66, 0.16); border: 1px solid var(--line-strong); }
   .sheet-head .st { font-family: var(--exp); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--gold-deep); }
   .sheet-head .st .tmin { font-family: inherit; letter-spacing: 0.06em; color: var(--text-faint); background: rgba(231, 177, 66, 0.12); border: 1px solid var(--line); border-radius: 999px; padding: 0.08em 0.6em; margin-left: 0.55em; white-space: nowrap; }
+  .tmr-bar { margin: 0 0 0.9rem; }
+  .tmr-pill { position: fixed; right: 18px; bottom: 18px; z-index: 120; display: flex; align-items: center; gap: 0.65rem; background: #fffdf8; border: 2px solid #e7b142; border-radius: 16px; padding: 0.55rem 0.7rem; box-shadow: 0 14px 34px rgba(120, 90, 20, 0.22); max-width: min(92vw, 320px); }
+  .tmr-pill .tmr-ic { font-size: 1.4rem; }
+  .tmr-pill .tmr-main { min-width: 0; }
+  .tmr-pill .tmr-lab { font-family: var(--exp, sans-serif); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a8370; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+  .tmr-pill .tmr-time { font-size: 1.5rem; font-weight: 800; line-height: 1; color: #2b2a27; font-variant-numeric: tabular-nums; }
+  .tmr-pill button { border: none; background: rgba(231, 177, 66, 0.16); color: #2b2a27; border-radius: 8px; cursor: pointer; font-size: 0.95rem; padding: 0.3rem 0.45rem; line-height: 1; }
+  .tmr-pill.warn { border-color: #e08b2a; } .tmr-pill.warn .tmr-time { color: #c06a16; }
+  .tmr-pill.danger { border-color: #e0514d; animation: tmrpulse 1s infinite; } .tmr-pill.danger .tmr-time { color: #d0352f; }
+  .tmr-pill.done .tmr-time { color: #d0352f; }
+  @keyframes tmrpulse { 50% { box-shadow: 0 0 0 6px rgba(224, 81, 77, 0.18), 0 14px 34px rgba(120, 90, 20, 0.22); } }
   .sheet-head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 1.8rem); color: var(--text); line-height: 1.05; }
   .sheet-close { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 1.2rem; color: var(--text-dim); }
   .sheet-close:hover { background: rgba(231, 177, 66, 0.12); color: var(--gold-deep); }
@@ -1081,7 +1092,8 @@
     document.getElementById("mTitle").textContent = m.title;
     var vid = VIDEOS[m.id];
     var vidHtml = vid ? '<div class="m-video"><iframe src="' + vid + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "";
-    document.getElementById("mBody").innerHTML = vidHtml + m.body;
+    var tbtn = mins ? '<div class="tmr-bar"><button class="btn ghost tmr-start" data-secs="' + (mins * 60) + '" data-label="' + esc(m.title) + '">⏱️ Démarrer le minuteur · ' + mins + ' min</button></div>' : "";
+    document.getElementById("mBody").innerHTML = vidHtml + tbtn + m.body;
     if (m.id === "quiz") { quizState = { i: 0, score: 0, answered: false, chosen: -1 }; renderQuizIntro(); }
     var vb = document.getElementById("validateBtn");
     if (state.done[m.id]) { vb.classList.add("reprendre"); vb.classList.remove("done"); vb.textContent = "↩ Reprendre ce niveau"; vb.disabled = false; }
@@ -1089,6 +1101,57 @@
     modal.classList.add("show");
   }
   function closeMission() { modal.classList.remove("show"); }
+
+  // ----- Minuteur d'exercice (flottant + notification) -----
+  var tmrInt = null, tmrEl = null;
+  function tmrFmt(s) { var m = Math.floor(s / 60), x = s % 60; return m + ":" + (x < 10 ? "0" : "") + x; }
+  function tmrBeep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination); o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+      o.start(); o.stop(ctx.currentTime + 0.65);
+    } catch (e) {}
+  }
+  function tmrRender(sec, label, st) {
+    if (!tmrEl) { tmrEl = document.createElement("div"); tmrEl.className = "tmr-pill"; document.body.appendChild(tmrEl); }
+    tmrEl.className = "tmr-pill" + (st ? " " + st : "");
+    tmrEl.innerHTML = '<span class="tmr-ic">⏱️</span><div class="tmr-main"><div class="tmr-lab">' + label + '</div><div class="tmr-time">' + (st === "done" ? "Temps écoulé !" : tmrFmt(sec)) + '</div></div>' +
+      (st === "done" ? '<button class="tmr-x" title="Fermer">✓</button>' : '<button class="tmr-pause" title="Pause">⏸</button><button class="tmr-x" title="Arrêter">✕</button>');
+  }
+  function tmrStop() { if (tmrInt) { clearInterval(tmrInt); tmrInt = null; } if (tmrEl) { tmrEl.remove(); tmrEl = null; } }
+  function tmrStart(label, secs) {
+    tmrStop();
+    try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+    var remain = secs, paused = false, deadline = Date.now() + secs * 1000;
+    function stt() { return remain <= 10 ? "danger" : (remain <= 60 ? "warn" : ""); }
+    tmrRender(remain, label, stt());
+    tmrEl.addEventListener("click", function (e) {
+      if (e.target.closest(".tmr-x")) { tmrStop(); return; }
+      if (e.target.closest(".tmr-pause")) {
+        paused = !paused; if (!paused) deadline = Date.now() + remain * 1000;
+        var b = tmrEl.querySelector(".tmr-pause"); if (b) b.textContent = paused ? "▶" : "⏸";
+      }
+    });
+    tmrInt = setInterval(function () {
+      if (paused) return;
+      remain = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      if (remain <= 0) {
+        clearInterval(tmrInt); tmrInt = null; tmrRender(0, label, "done"); tmrBeep();
+        try { toast("⏰ Temps écoulé pour « " + label + " » — pense à passer à la suite !", false); } catch (e) {}
+        try { if ("Notification" in window && Notification.permission === "granted") new Notification("⏰ Temps écoulé", { body: "Exercice : " + label + ". Pense à passer à la suite 👍" }); } catch (e) {}
+        return;
+      }
+      tmrRender(remain, label, stt());
+    }, 500);
+  }
+  document.getElementById("mBody").addEventListener("click", function (e) {
+    var t = e.target.closest(".tmr-start");
+    if (t) { tmrStart(t.getAttribute("data-label"), parseInt(t.getAttribute("data-secs"), 10)); }
+  });
 
   document.getElementById("mClose").addEventListener("click", closeMission);
   document.getElementById("mCloseFoot").addEventListener("click", function () {
