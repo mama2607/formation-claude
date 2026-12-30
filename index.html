@@ -551,7 +551,7 @@
   var PROMPT_MODELES = "Je vais te donner une liste de tâches que je fais dans mon business. Pour chacune, dis-moi quel modèle Claude utiliser (Haiku, Sonnet ou Opus) et pourquoi, en une phrase. Mes tâches : [liste tes 5 tâches, ex. répondre aux mails clients, écrire mes posts Insta, préparer mon plan de com du trimestre, corriger mes textes, analyser mes chiffres de vente]";
   var PROMPT_STRAT = "Remplis cette stratégie pour mon activité : [décris ton business, ta cible et tes offres]. Lis d'abord tout ce que j'ai déjà dit à mon propos dans mon projet et adapte-toi à mon ton de voix. Complète chaque section : contexte, marché et concurrents, objectifs, avatar client, plateforme de marque, piliers de contenu et calendrier des premiers posts. Termine par les idées de contenu à ajouter dans mon calendrier éditorial.";
   var PROMPT_ASSIST = "Tu es mon bras droit dans mon entreprise : [nom + activité]. Tu connais mon offre, ma cible et mon style, et tu écris toujours à ma sauce. Aide-moi à centraliser et faire avancer : l'administration (mails, contrats, assurances, suivi de dossiers), le recrutement (annonces, tri des candidatures, entretiens, onboarding), les procédures internes et guides d'accueil, la communication (TikTok, LinkedIn, YouTube, newsletters) et l'organisation des événements et le suivi des réservations/clients. Voici mes infos, mon ton de voix et 2-3 exemples de mes contenus : [colle-les]. Commence par me proposer comment tu peux m'aider cette semaine.";
-  var PROMPT_DESIGN = "Crée-moi une petite page de présentation de mon activité, en Artifact, à mes couleurs (mets tes codes couleurs, ou lis ma charte dans mon projet) : qui je suis, ce que je propose, mes offres, et un bouton pour me contacter. Montre-la-moi, et je te dirai quoi ajuster.";
+  var PROMPT_DESIGN = "Crée-moi une petite page de présentation de mon activité, à mes couleurs (mets tes codes couleurs, ou lis ma charte dans mon projet) : qui je suis, ce que je propose, mes offres, et un bouton pour me contacter. Montre-la-moi, et je te dirai quoi ajuster.";
   var PROMPT_PITCH = "Crée une présentation (pitch deck) pour présenter mon business à de potentiels investisseurs, à mes couleurs et mes polices. Structure : couverture, le problème, ma solution/offre, ma cible et mon marché, mon modèle économique, mes chiffres et ma traction, mon équipe, et ma demande (ce que je recherche). Une idée forte par slide, un ton clair et convaincant. Voici mon activité : [décris ton business].";
 
   function openBtn(label) { return '<a class="btn primary" href="https://claude.ai/new" target="_blank" rel="noopener">' + label + ' ↗</a>'; }
@@ -596,7 +596,7 @@
       '<p class="m-lead">Avant de plonger : <b>qui fait quoi&nbsp;?</b> Claude, ce n\'est pas qu\'un chat — voici les différents espaces et à quoi ils servent.</p>' +
       '<div class="m-card"><span class="lbl">Qui fait quoi</span><ul>' +
       '<li><b>Claude (le chat)</b> — la conversation : écrire, analyser, répondre, créer.</li>' +
-      '<li><b>Les Artifacts</b> — Claude crée des visuels, pages, docs et présentations à ta marque, que tu modifies en direct à côté de la conversation.</li>' +
+      '<li><b>Ton système de design</b> — ta charte (couleurs, polices, style) que Claude applique à tout ce qu\'il crée.</li>' +
       '<li><b>Claude Code</b> — décris une idée, Claude te construit un outil / une page (sans coder).</li>' +
       '<li><b>Claude dans Chrome</b> — l\'extension : Claude agit dans tes onglets (mails, sites), à côté de toi.</li>' +
       '<li><b>Les Projets</b> — un espace qui garde ton contexte, tes docs, ton style (ton bras droit).</li>' +
@@ -657,14 +657,14 @@
       '<div class="m-card"><span class="lbl">Instructions à copier</span>' + PROMPT_ASSIST + '</div>' +
       '<div class="m-actions"><a class="btn primary" href="https://claude.ai/projects" target="_blank" rel="noopener">Ouvrir mes Projets ↗</a><button class="btn ghost" data-copy="' + esc(PROMPT_ASSIST) + '" data-open="claude">Copier les instructions</button></div>' },
 
-    { id: "design", icon: "🎨", title: "Les Artifacts", body:
-      '<p class="m-lead">Dès que tu demandes un truc <b>visuel ou interactif</b> — une page, une affiche, un document, un petit site, une mini-appli — Claude te le crée en <b>Artifact</b> : ça s\'affiche <b>à côté</b> de la conversation, tu le vois en vrai, et tu le modifies juste <b>en lui parlant</b>.</p>' +
-      '<ol class="m-steps"><li><b>Demande</b> à Claude de te créer quelque chose (le bouton ci-dessous te donne un exemple).</li><li>L\'<b>Artifact s\'ouvre dans un panneau</b> à côté — tu le vois en direct.</li><li><b>Ajuste en parlant</b> : «&nbsp;mets-le à mes couleurs&nbsp;», «&nbsp;change le titre&nbsp;», «&nbsp;ajoute un bouton&nbsp;».</li></ol>' +
-      '<div class="m-card"><span class="lbl">💡 À ton image</span>Donne-lui tes <b>couleurs</b> et ta <b>police</b> (ou mets-les dans ton <b>Projet</b>) : il applique ton identité à tout ce qu\'il crée. Fini de tout réexpliquer à chaque fois.</div>' +
-      '<div class="m-card"><span class="lbl">▶️ Essaie — ton premier Artifact</span>Claude te crée une petite page de présentation à tes couleurs, que tu pourras modifier en lui parlant.<div class="m-actions" style="margin-top:.6rem;"><button class="btn primary" data-copy="' + esc(PROMPT_DESIGN) + '" data-open="claude">Copier &amp; ouvrir Claude</button></div></div>' },
+    { id: "design", icon: "🎨", title: "Ton système de design", body:
+      '<p class="m-lead">Enregistre l\'<b>identité visuelle de ta marque</b> une seule fois — couleurs, polices, style — dans ton <b>système de design</b>. Claude le <b>relit avant chaque création</b>, et tout sort à ta charte.</p>' +
+      '<ol class="m-steps"><li>Dans Claude : <b>Paramètres → Capacités → Systèmes de design → Nouveau</b>.</li><li>Choisis comment le construire : <b>importe tes fichiers de marque</b> (logo, polices, couleurs), ou laisse Claude te poser quelques questions.</li><li>Claude crée ton <b>système de design</b> (couleurs, typo, espacement). Ensuite, tout ce qu\'il dessine est à ton image.</li></ol>' +
+      '<div class="m-card"><span class="lbl">💡 À quoi ça sert</span>Fini de redonner tes couleurs à chaque fois : page, présentation, visuel… Claude <b>relit ton système de design</b> et applique ton identité tout seul.</div>' +
+      '<div class="m-card"><span class="lbl">▶️ Essaie — ta première création à ta charte</span>Une fois ton système en place, demande à Claude une petite page de présentation : elle sortira à tes couleurs, et tu l\'ajustes en lui parlant.<div class="m-actions" style="margin-top:.6rem;"><button class="btn primary" data-copy="' + esc(PROMPT_DESIGN) + '" data-open="claude">Copier &amp; ouvrir Claude</button></div></div>' },
 
     { id: "pitch", icon: "📊", title: "Crée ta présentation", body:
-      '<p class="m-lead">Autre exemple d\'Artifact : une vraie <b>présentation</b> — par exemple un <b>pitch pour de potentiels investisseurs</b>, déjà à <b>tes couleurs</b>.</p>' +
+      '<p class="m-lead">Crée une vraie <b>présentation</b> — par exemple un <b>pitch pour de potentiels investisseurs</b>, déjà à <b>tes couleurs</b>.</p>' +
       '<div class="m-card"><span class="lbl">Prompt à copier</span>' + PROMPT_PITCH + '</div>' +
       '<div class="m-actions"><button class="btn primary" data-copy="' + esc(PROMPT_PITCH) + '" data-open="claude">Copier &amp; ouvrir Claude</button></div>' },
 
@@ -1013,15 +1013,15 @@
   }
   // ----- Quiz final : le bon réflexe Claude -----
   var QUIZ = [
-    { q: "Trier mes mails directement dans ma boîte Gmail, pendant que je travaille.", opts: [["🧩", "Claude dans Chrome"], ["🎨", "Artifacts"], ["⏰", "Tâches programmées"], ["🔎", "Déléguer"]], a: 0, why: "Claude dans Chrome agit dans tes onglets ouverts (Gmail, sites…) pendant que tu travailles." },
-    { q: "Créer une affiche ou une page que je vois à côté et que je modifie juste en lui parlant.", opts: [["🎨", "Artifacts"], ["⚡", "Code"], ["📂", "Projets"], ["🔌", "Connecteurs"]], a: 0, why: "Un Artifact s'affiche à côté de la conversation, et tu le modifies en lui parlant." },
-    { q: "Un petit outil sur mesure pour suivre mes clients et mes tâches, sans coder.", opts: [["⚡", "Code"], ["🎨", "Artifacts"], ["🧩", "Claude dans Chrome"], ["🔎", "Déléguer"]], a: 0, why: "Claude Code construit des outils et des pages à partir de ta description." },
+    { q: "Trier mes mails directement dans ma boîte Gmail, pendant que je travaille.", opts: [["🧩", "Claude dans Chrome"], ["🎨", "Design"], ["⏰", "Tâches programmées"], ["🔎", "Déléguer"]], a: 0, why: "Claude dans Chrome agit dans tes onglets ouverts (Gmail, sites…) pendant que tu travailles." },
+    { q: "Enregistrer mes couleurs, polices et style une fois, pour que tout sorte à ma charte.", opts: [["🎨", "Design"], ["⚡", "Code"], ["📂", "Projets"], ["🔌", "Connecteurs"]], a: 0, why: "Ton système de design garde l'ADN visuel de ta marque ; Claude l'applique partout." },
+    { q: "Un petit outil sur mesure pour suivre mes clients et mes tâches, sans coder.", opts: [["⚡", "Code"], ["🎨", "Design"], ["🧩", "Claude dans Chrome"], ["🔎", "Déléguer"]], a: 0, why: "Claude Code construit des outils et des pages à partir de ta description." },
     { q: "Chaque matin à 9h, recevoir un résumé trié de mes mails, automatiquement.", opts: [["⏰", "Tâches programmées"], ["🧩", "Claude dans Chrome"], ["🔌", "Connecteurs"], ["📂", "Projets"]], a: 0, why: "Une tâche programmée se répète toute seule à l'heure choisie." },
-    { q: "Que Claude connaisse mon entreprise, mes offres et mon style pour TOUT ce que je lui demande.", opts: [["📂", "Projets"], ["🎨", "Artifacts"], ["🔎", "Déléguer"], ["⚡", "Code"]], a: 0, why: "Un Projet garde ton contexte en permanence : c'est ton bras droit." },
-    { q: "Relier Claude à mon Google Agenda, mon Drive et mon Notion.", opts: [["🔌", "Connecteurs"], ["🧩", "Claude dans Chrome"], ["⚡", "Code"], ["🎨", "Artifacts"]], a: 0, why: "Les connecteurs branchent Claude à tes outils, avec ton autorisation." },
-    { q: "Comparer 5 modèles de chaises pour mon resto, avec prix, avantages et liens.", opts: [["🔎", "Déléguer"], ["🎨", "Artifacts"], ["⏰", "Tâches programmées"], ["📂", "Projets"]], a: 0, why: "Claude fait la recherche à ta place et te livre un comparatif prêt à décider." },
+    { q: "Que Claude connaisse mon entreprise, mes offres et mon style pour TOUT ce que je lui demande.", opts: [["📂", "Projets"], ["🎨", "Design"], ["🔎", "Déléguer"], ["⚡", "Code"]], a: 0, why: "Un Projet garde ton contexte en permanence : c'est ton bras droit." },
+    { q: "Relier Claude à mon Google Agenda, mon Drive et mon Notion.", opts: [["🔌", "Connecteurs"], ["🧩", "Claude dans Chrome"], ["⚡", "Code"], ["🎨", "Design"]], a: 0, why: "Les connecteurs branchent Claude à tes outils, avec ton autorisation." },
+    { q: "Comparer 5 modèles de chaises pour mon resto, avec prix, avantages et liens.", opts: [["🔎", "Déléguer"], ["🎨", "Design"], ["⏰", "Tâches programmées"], ["📂", "Projets"]], a: 0, why: "Claude fait la recherche à ta place et te livre un comparatif prêt à décider." },
     { q: "Créer une page de réservation à mes couleurs, prête à partager.", opts: [["⚡", "Code"], ["🔌", "Connecteurs"], ["🧩", "Claude dans Chrome"], ["🔎", "Déléguer"]], a: 0, why: "Décris ce que tu veux : Claude Code construit la page." },
-    { q: "Un pitch deck pour des investisseurs, déjà à ma charte visuelle.", opts: [["🎨", "Artifacts"], ["⚡", "Code"], ["📂", "Projets"], ["⏰", "Tâches programmées"]], a: 0, why: "Claude crée ta présentation en Artifact, à tes couleurs." }
+    { q: "Un pitch deck pour des investisseurs, déjà à ma charte visuelle.", opts: [["🎨", "Design"], ["⚡", "Code"], ["📂", "Projets"], ["⏰", "Tâches programmées"]], a: 0, why: "Claude crée ta présentation à tes couleurs, grâce à ton système de design." }
   ];
   var quizState = { i: 0, score: 0, answered: false, chosen: -1 };
   function shuffleQuiz() {
@@ -1210,7 +1210,7 @@
   var finalEl = document.getElementById("final");
   var SHORT = {
     landscape: "Le paysage", eco: "Écologie", data: "Données",
-    start: "Ouvrir Claude", firstprompt: "1er prompt", memory: "Mémoire GPT", design: "Artifacts",
+    start: "Ouvrir Claude", firstprompt: "1er prompt", memory: "Mémoire GPT", design: "Design",
     pitch: "Pitch", assistant: "Assistant", cowork: "Chrome", delegue: "Déléguer", code: "Claude Code", scheduled: "Tâches auto",
     connectors: "Connect.", edito: "Édito", news: "News", automatiser: "Auto",
     usage: "Usage", modeles: "Modèles", studio: "Studio", ex1: "Carrousel", ex2: "Orga", ex3: "Prospect.", strat: "Stratégie", instateam: "Équipe Insta", website: "Page vente", quiz: "Quiz final"
